@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý nhân viên</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #fafafa; }
+        h1 { color: #333; margin-bottom: 10px; }
+        form { margin-bottom: 20px; }
+        select, button { padding: 6px 10px; margin-left: 10px; }
+        table { border-collapse: collapse; width: 100%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+        .actions a { margin: 0 5px; }
+        .btn-add {
+            display: inline-block;
+            background: #28a745;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-bottom: 15px;
+        }
+        .btn-add:hover { background: #218838; }
+    </style>
+</head>
+<body>
+<h1>Danh sách nhân viên</h1>
+
+<!-- Nút thêm mới -->
+<a class="btn-add" th:href="@{/employees/new}">+ Thêm nhân viên</a>
+
+
+    <input type="hidden" name="departmentId" th:value="${selectedDept}" />
+    <button type="submit" name="sort" value="age">Sắp xếp theo tuổi ↑</button>
+
+
+<!-- Bảng danh sách nhân viên -->
+<table>
+    <thead>
+    <tr>
+        <th>EmployeeCode</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Salary</th>
+        <th>Department</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="emp : ${employees}">
+        <td th:text="${emp.employeeCode}"></td>
+        <td th:text="${emp.name}"></td>
+        <td th:text="${emp.age}"></td>
+        <td th:text="${emp.salary}"></td>
+        <td th:text="${emp.department.name}"></td>
+        <td class="actions">
+            <a th:href="@{/employees/edit/{id}(id=${emp.id})}">Sửa</a> |
+            <a th:href="@{/employees/delete/{id}(id=${emp.id})}"
+               onclick="return confirm('Bạn có chắc muốn xoá nhân viên này?')">Xoá</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
